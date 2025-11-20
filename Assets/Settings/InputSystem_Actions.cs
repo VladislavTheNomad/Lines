@@ -38,6 +38,15 @@ namespace Lines
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ExitButton"",
+                    ""type"": ""Button"",
+                    ""id"": ""28c05e9c-6b1c-4bb6-a102-ef7d9a816ccd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -49,6 +58,17 @@ namespace Lines
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""MouseClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ae7d5971-0c0d-4f57-9046-155862f82f8d"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ExitButton"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -121,6 +141,7 @@ namespace Lines
             // Player
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
             m_Player_MouseClick = m_Player.FindAction("MouseClick", throwIfNotFound: true);
+            m_Player_ExitButton = m_Player.FindAction("ExitButton", throwIfNotFound: true);
         }
 
         ~@PlayerInputSystem()
@@ -188,11 +209,13 @@ namespace Lines
         private readonly InputActionMap m_Player;
         private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
         private readonly InputAction m_Player_MouseClick;
+        private readonly InputAction m_Player_ExitButton;
         public struct PlayerActions
         {
             private @PlayerInputSystem m_Wrapper;
             public PlayerActions(@PlayerInputSystem wrapper) { m_Wrapper = wrapper; }
             public InputAction @MouseClick => m_Wrapper.m_Player_MouseClick;
+            public InputAction @ExitButton => m_Wrapper.m_Player_ExitButton;
             public InputActionMap Get() { return m_Wrapper.m_Player; }
             public void Enable() { Get().Enable(); }
             public void Disable() { Get().Disable(); }
@@ -205,6 +228,9 @@ namespace Lines
                 @MouseClick.started += instance.OnMouseClick;
                 @MouseClick.performed += instance.OnMouseClick;
                 @MouseClick.canceled += instance.OnMouseClick;
+                @ExitButton.started += instance.OnExitButton;
+                @ExitButton.performed += instance.OnExitButton;
+                @ExitButton.canceled += instance.OnExitButton;
             }
 
             private void UnregisterCallbacks(IPlayerActions instance)
@@ -212,6 +238,9 @@ namespace Lines
                 @MouseClick.started -= instance.OnMouseClick;
                 @MouseClick.performed -= instance.OnMouseClick;
                 @MouseClick.canceled -= instance.OnMouseClick;
+                @ExitButton.started -= instance.OnExitButton;
+                @ExitButton.performed -= instance.OnExitButton;
+                @ExitButton.canceled -= instance.OnExitButton;
             }
 
             public void RemoveCallbacks(IPlayerActions instance)
@@ -277,6 +306,7 @@ namespace Lines
         public interface IPlayerActions
         {
             void OnMouseClick(InputAction.CallbackContext context);
+            void OnExitButton(InputAction.CallbackContext context);
         }
     }
 }

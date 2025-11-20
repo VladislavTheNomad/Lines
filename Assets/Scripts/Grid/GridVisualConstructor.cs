@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Zenject;
 
 namespace Lines
 {
@@ -7,18 +8,25 @@ namespace Lines
     {
         [SerializeField] private Tilemap tilemap;
         [SerializeField] private TileBase emptyTile;
-        [SerializeField] private int gridSize = 9;
+
+        private GameConfig config;
+
+        [Inject]
+        public void Construct(GameConfig config)
+        {
+            this.config = config;
+        }
 
         private void Start()
         {
-            GenerateGrid();
+            GenerateGrid(config.WidthOfMap);
         }
 
-        private void GenerateGrid()
+        private void GenerateGrid(int widthAndHeight)
         {
-            for (int x = 0; x < gridSize; x++)
+            for (int x = 0; x < widthAndHeight; x++)
             {
-                for (int y = 0; y < gridSize; y++)
+                for (int y = 0; y < widthAndHeight; y++)
                 {
                     Vector3Int pos = new Vector3Int(x, y, 0);
                     tilemap.SetTile(pos, emptyTile);

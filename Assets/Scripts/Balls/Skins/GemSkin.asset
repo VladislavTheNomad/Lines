@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b75cdd2363e6c48928572bb8247ad6, type: 3}
+  m_Name: GemSkin
+  m_EditorClassIdentifier: 
+  red: {fileID: 3357232636392083680, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}
+  green: {fileID: -984345983307055634, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}
+  blue: {fileID: -3088811919000553675, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}
+  yellow: {fileID: -9030135208867131278, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}
+  purple: {fileID: -369255960380411482, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}
+  cyan: {fileID: -3810793087605275533, guid: 956437f11b8f7db48a7a43237a1ba1fe, type: 3}

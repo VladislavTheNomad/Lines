@@ -7,73 +7,95 @@ namespace Lines
 {
     public class GridController
     {
-        public event Action PlayerMoveEnds;
+        public event Action OnPlayerMoveEnds;
+        public event Action OnTilemapIsOverload;
 
-        private TileManager tileManager;
-        private BallVisualizer ballVisualizer;
-        private GameConfig gameConfig;
+        private TileManager _tileManager;
+        private BallVisualizer _ballVisualizer;
+
+        private int _height;
+        private int _width;
 
         [Inject]
         public void Construct(TileManager tileManager, BallVisualizer ballVisualizer, GameConfig gameConfig)
         {
-            this.tileManager = tileManager;
-            this.ballVisualizer = ballVisualizer;
-            this.gameConfig = gameConfig;
+            _tileManager = tileManager;
+            _ballVisualizer = ballVisualizer;
+
+            _height = gameConfig.HeightOfMap;
+            _width = gameConfig.WidthOfMap;
         }
 
         public void AddNewBallsOnMap(int numberOfBalls)
         {
-            int height = gameConfig.HeightOfMap;
-            int width = gameConfig.WidthOfMap;
+            if (CheckOverloading(numberOfBalls))
+            {
+                OnTilemapIsOverload?.Invoke();
+                return;
+            }
+
+            var emptyTiles = _tileManager.TileGrid.Cast<TileData>().Where(x => !x.HasBall).ToList();
+            var possibleColors = Enum.GetValues(typeof(BallColor)).Cast<BallColor>().Where(x => x != BallColor.None).ToArray();
 
             for (int i = 0; i < numberOfBalls; i++)
             {
-                int rndHeight = UnityEngine.Random.Range(0, height);
-                int rndWidth = UnityEngine.Random.Range(0, width);
+                int rnd = UnityEngine.Random.Range(0, emptyTiles.Count);
 
-                TileData chosenTile = tileManager.TileGrid[rndWidth, rndHeight];
+                TileData chosenTile = emptyTiles[rnd];
+                emptyTiles.RemoveAt(rnd);
 
-                if (chosenTile.hasBall)
-                {
-                    i--;
-                    continue;
-                }
-
-                var possibleColors = Enum.GetValues(typeof(BallColor)).Cast<BallColor>().Where(x => x != BallColor.None).ToArray();
                 int rndIndex = UnityEngine.Random.Range(0, possibleColors.Length);
                 BallColor chosenColor = possibleColors[rndIndex];
 
-                tileManager.TileGrid[rndWidth, rndHeight].hasBall = true;
-                tileManager.TileGrid[rndWidth, rndHeight].ballColor = chosenColor;
+                chosenTile.SetBallStatus(true);
+                chosenTile.SetColor(chosenColor);
 
-                Vector2Int chosenTilePos = chosenTile.position;
-                ballVisualizer.PlaceBallOnGrid(chosenTilePos, chosenColor);
+                Vector2Int chosenTilePos = chosenTile.Position;
+                _ballVisualizer.PlaceBallOnGrid(chosenTilePos, chosenColor);
             }
         }
 
         public void MoveBall(Vector2Int departurePoint, Vector2Int destinationPoint)
         {
-            TileData destinationTile = tileManager.TileGrid[destinationPoint.x, destinationPoint.y];
-            TileData departureTile = tileManager.TileGrid[departurePoint.x, departurePoint.y];
+            TileData destinationTile = _tileManager.TileGrid[destinationPoint.x, destinationPoint.y];
+            TileData departureTile = _tileManager.TileGrid[departurePoint.x, departurePoint.y];
 
-            AddBallData(destinationTile, departureTile.ballColor);
+            AddBallData(destinationTile, departureTile.BallColor);
             RemoveBallData(departureTile);
 
-            PlayerMoveEnds?.Invoke();
+            OnPlayerMoveEnds?.Invoke();
+        }
+
+        public void RemoveBallData(TileData tile)
+        {
+            tile.SetBallStatus(false);
+            tile.SetColor(BallColor.None);
+            _ballVisualizer.RemoveBallFromGrid(tile.Position);
+        }
+
+        public void RemoveAllMap()
+        {
+            foreach (var item in _tileManager.TileGrid.Cast<TileData>())
+            {
+                RemoveBallData(item);
+            }
         }
 
         private void AddBallData(TileData tile, BallColor color)
         {
-            tile.hasBall = true;
-            tile.ballColor = color;
-            ballVisualizer.PlaceBallOnGrid(tile.position, color);
+            tile.SetBallStatus(true);
+            tile.SetColor(color);
+            _ballVisualizer.PlaceBallOnGrid(tile.Position, color);
         }
 
-        private void RemoveBallData(TileData tile)
+        private bool CheckOverloading(int newBalls)
         {
-            tile.hasBall = false;
-            tile.ballColor = BallColor.None;
-            ballVisualizer.RemoveBallFromGrid(tile.position);
+            if (_ballVisualizer.GetCountOfActiveBallsDictionary() + newBalls >= _tileManager.TileGrid.Length)
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }

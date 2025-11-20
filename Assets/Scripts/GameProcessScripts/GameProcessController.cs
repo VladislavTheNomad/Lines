@@ -1,46 +1,71 @@
 using System;
+using System.Threading.Tasks;
 using Zenject;
 
 namespace Lines
 {
-    public class GameProcessController : IDisposable
+    public class GameProcessController : IDisposable, IInitializable
     {
-        private GridController gridController;
-        private TileManager tileManager;
-        private GameConfig gameConfig;
-        private MouseClickHandler mouseClickHandler;
+        public event Action OnGameOver;
+
+        private GridController _gridController;
+        private TileManager _tileManager;
+        private GameConfig _gameConfig;
+        private PlayerInputs _playerInputs;
+        private LineChecker _lineChecker;
 
         [Inject]
-        public void Construct(GridController gridController, GameConfig gameConfig, TileManager tileManager, MouseClickHandler mouseClickHandler)
+        public void Construct(GridController gridController, GameConfig gameConfig, TileManager tileManager, PlayerInputs playerInputs, LineChecker lineChecker)
         {
-            this.gridController = gridController;
-            this.tileManager = tileManager;
-            this.gameConfig = gameConfig;
-            this.mouseClickHandler = mouseClickHandler;
+            _gridController = gridController;
+            _tileManager = tileManager;
+            _gameConfig = gameConfig;
+            _playerInputs = playerInputs;
+            _lineChecker = lineChecker;
 
-            gridController.PlayerMoveEnds += ComputerTurn;
+            gridController.OnPlayerMoveEnds += ComputerTurn;
+            gridController.OnTilemapIsOverload += StartGameOver;
+        }
 
+        public void Initialize()
+        {
             GameInitialization();
         }
 
         public void Dispose()
         {
-            gridController.PlayerMoveEnds -= ComputerTurn;
+            _gridController.OnPlayerMoveEnds -= ComputerTurn;
+            _gridController.OnTilemapIsOverload -= StartGameOver;
+        }
+
+        public void GameInitialization()
+        {
+            _tileManager.ConstructGameMap();
+            _gridController.RemoveAllMap();
+
+            _gridController.AddNewBallsOnMap(_gameConfig.InitialNumberOfBalls);
+            _playerInputs.GetTurnToPlayer();
         }
 
         private void ComputerTurn()
         {
-            mouseClickHandler.EndPlayerTurn();
-            gridController.AddNewBallsOnMap(gameConfig.NumberOfBallsPerTurn);
-            mouseClickHandler.GetTurnToPlayer();
+            _playerInputs.EndPlayerTurn();
+
+            bool lineComplete = _lineChecker.CheckAllLines(BringingPoints.Yes);
+
+            if (!lineComplete)
+            {
+                _gridController.AddNewBallsOnMap(_gameConfig.NumberOfBallsPerTurn);
+                _lineChecker.CheckAllLines(BringingPoints.No);
+            }
+
+            _playerInputs.GetTurnToPlayer();
         }
 
-        private void GameInitialization()
+        private void StartGameOver()
         {
-            tileManager.ConstructGameMap();
-            gridController.AddNewBallsOnMap(gameConfig.InitialNumberOfBalls);
-            mouseClickHandler.GetTurnToPlayer();
+            _playerInputs.Dispose();
+            OnGameOver?.Invoke();
         }
-    
     }
 }

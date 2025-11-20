@@ -1,52 +1,34 @@
 fileFormatVersion: 2
-guid: e4b57b2ffc92c4c48af0f7ab845b10df
+guid: 0f80288565d38df4c9bae1e9c496a9a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8219566699378199167
-    second: Balls_0
+      213: -6665115799737023432
+    second: Gems1_0
   - first:
-      213: -8299087723631062824
-    second: Balls_1
+      213: -7446422994175012324
+    second: Gems1_1
   - first:
-      213: 5261312769792952452
-    second: Balls_2
+      213: 5367622937503328269
+    second: Gems1_2
   - first:
-      213: -6601648269171303701
-    second: Balls_3
+      213: 6674906491729993562
+    second: Gems1_3
   - first:
-      213: 6101797514081362905
-    second: Balls_4
+      213: 8302246304076486568
+    second: Gems1_4
   - first:
-      213: 4971810906184798426
-    second: Balls_5
+      213: 5612353477221377363
+    second: Gems1_5
   - first:
-      213: 7032371742624826510
-    second: Balls_6
+      213: 6396080368213808689
+    second: Gems1_6
   - first:
-      213: -69259100975524709
-    second: Balls_7
+      213: -2512532630999748302
+    second: Gems1_7
   - first:
-      213: -6311643021152037724
-    second: Balls_8
-  - first:
-      213: -1004655635878761853
-    second: Balls_9
-  - first:
-      213: 14659477384559153
-    second: Balls_10
-  - first:
-      213: -2472643997889122804
-    second: Balls_11
-  - first:
-      213: -3660715104503735389
-    second: Balls_12
-  - first:
-      213: -6758901517264320821
-    second: Balls_13
-  - first:
-      213: -344076186009163140
-    second: Balls_14
+      213: -5311131204028228343
+    second: Gems1_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -93,7 +75,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 300
+  spritePixelsToUnits: 350
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -181,13 +163,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ball_Red
+      name: Gems1_0
       rect:
         serializedVersion: 2
-        x: 103
-        y: 631
-        width: 214
-        height: 250
+        x: 71
+        y: 621
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +178,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f7a411c2d54c11270800000000000000
-      internalID: 8219566699378199167
+      spriteID: 834c4d15e70c083a0800000000000000
+      internalID: -6665115799737023432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ball_Blue
+      name: Gems1_1
       rect:
         serializedVersion: 2
-        x: 708
-        y: 631
-        width: 214
-        height: 250
+        x: 391
+        y: 621
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,20 +200,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8d05a219fa7b3dc80800000000000000
-      internalID: -8299087723631062824
+      spriteID: c12d5e85dbdf8a890800000000000000
+      internalID: -7446422994175012324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ball_Green
+      name: Gems1_2
       rect:
         serializedVersion: 2
-        x: 400
-        y: 629
-        width: 214
-        height: 250
+        x: 705
+        y: 620
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -240,20 +222,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d36e26a280fda450800000000000000
-      internalID: 6101797514081362905
+      spriteID: d08ef1e6f90ad7a40800000000000000
+      internalID: 5367622937503328269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ball_Yellow
+      name: Gems1_3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 195
-        width: 214
-        height: 250
+        x: 74
+        y: 168
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -262,20 +244,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b9414e0f631f90ff0800000000000000
-      internalID: -69259100975524709
+      spriteID: a5fd38cc61802ac50800000000000000
+      internalID: 6674906491729993562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ball_Purple
+      name: Gems1_5
       rect:
         serializedVersion: 2
-        x: 399
-        y: 197
-        width: 214
-        height: 250
+        x: 389
+        y: 169
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -284,20 +266,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a4d82fdc1a8868a0800000000000000
-      internalID: -6311643021152037724
+      spriteID: 35565b380c513ed40800000000000000
+      internalID: 5612353477221377363
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ball_Cyan
+      name: Gems1_6
       rect:
         serializedVersion: 2
-        x: 707
-        y: 195
-        width: 214
-        height: 250
+        x: 704
+        y: 167
+        width: 247
+        height: 279
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -306,8 +288,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 13a791e87b4143000800000000000000
-      internalID: 14659477384559153
+      spriteID: 136db3ef43173c850800000000000000
+      internalID: 6396080368213808689
       vertices: []
       indices: 
       edges: []
@@ -316,7 +298,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 93d14d5060de5e24c8ce9265b1eb6c7a
+    spriteID: 34456d73b159fd84e91c08ad6ee9ed19
     internalID: 0
     vertices: []
     indices: 
@@ -326,12 +308,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ball_Blue: -8299087723631062824
-      Ball_Cyan: 14659477384559153
-      Ball_Green: 6101797514081362905
-      Ball_Purple: -6311643021152037724
-      Ball_Red: 8219566699378199167
-      Ball_Yellow: -69259100975524709
+      Gems1_9: 195249759
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

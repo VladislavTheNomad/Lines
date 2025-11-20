@@ -9,28 +9,43 @@ namespace Lines
         private const int BALLS_POOL = 81;
 
         [SerializeField] private GameConfig gameConfig;
-        [SerializeField] private BallView ballView;
+        [SerializeField] private UIView uiView;
+        [SerializeField] private PauseUIView pauseUI;
         [SerializeField] private Tilemap tilemap;
-        [SerializeField] private BallVisualizer ballVisualizer;
+        [SerializeField] private SoundService soundService;
+
+        private string ballsPrefab = "BallPrefab";
 
         public override void InstallBindings()
         {
             Container.Bind<GameConfig>().FromInstance(gameConfig).AsSingle();
+            Container.BindInterfacesAndSelfTo<SoundService>().FromInstance(soundService).AsSingle();
+            Container.Bind<Tilemap>().FromInstance(tilemap).AsSingle();
+            Container.BindInterfacesAndSelfTo<UIView>().FromInstance(uiView).AsSingle();
+            Container.BindInterfacesAndSelfTo<PauseUIView>().FromInstance(pauseUI).AsSingle();
 
-            Container.BindMemoryPool<BallView, MonoMemoryPool<BallView>>().
-                WithInitialSize(BALLS_POOL).
-                FromComponentInNewPrefab(ballView).
-                UnderTransformGroup("BallsPool");
+            Container.Bind<IAssetProvider>().To<AssetsService>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<SkinService>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<SaveData>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ScoreController>().AsSingle();
 
             Container.Bind<TileGridConstructor>().AsSingle().NonLazy();
-            Container.Bind<MouseClickHandler>().AsSingle().NonLazy();
-            Container.Bind<GridController>().AsSingle().NonLazy();
-            Container.Bind<BallFactory>().AsSingle().NonLazy();
-            Container.Bind<TileManager>().AsSingle().NonLazy();
-            Container.Bind<GameProcessController>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<PlayerInputs>().AsSingle();
+            Container.Bind<GridController>().AsSingle();
+            Container.Bind<BallFactory>().AsSingle();
+            Container.Bind<TileManager>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GameProcessController>().AsSingle();
+            Container.BindInterfacesAndSelfTo<BallVisualizer>().AsSingle();
+            Container.Bind<LineChecker>().AsSingle();
+            Container.BindInterfacesAndSelfTo<Pathfinder>().AsSingle();
 
-            Container.Bind<BallVisualizer>().FromInstance(ballVisualizer).AsSingle();
-            Container.Bind<Tilemap>().FromInstance(tilemap).AsSingle();
+            var assetsProvider = Container.Resolve<IAssetProvider>();
+            var ballView = assetsProvider.LoadComponent<BallView>(ballsPrefab);
+
+            Container.BindMemoryPool<BallView, MonoMemoryPool<BallView>>()
+                .WithInitialSize(BALLS_POOL)
+                .FromComponentInNewPrefab(ballView.gameObject)
+                .UnderTransformGroup("BallsPool");
         }
     }
 }

@@ -14,5 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <InitialNumberOfBalls>k__BackingField: 5
   <NumberOfBallsPerTurn>k__BackingField: 3
+  <MinimumBallsInLine>k__BackingField: 5
   <WidthOfMap>k__BackingField: 9
   <HeightOfMap>k__BackingField: 9
+  <SetNames>k__BackingField:
+  - Gem2Skin
+  - GemSkin
+  <InitialScoreForStraightLine>k__BackingField: 5
+  <InitialScoreForDiagonalLine>k__BackingField: 8
+  <ScoreForAdditionalBallInStraightLine>k__BackingField: 2
+  <ScoreForAdditionalBallInDiagonalLine>k__BackingField: 3

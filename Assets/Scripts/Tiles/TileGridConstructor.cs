@@ -1,10 +1,8 @@
-using UnityEngine.Tilemaps;
-
 namespace Lines
 {
     public class TileGridConstructor
     {
-        public TileData[,] ConstructTileGrid(int width, int height, Tilemap tilemap)
+        public TileData[,] ConstructTileGrid(int width, int height)
         {
             TileData[,] tileGrid = new TileData[width, height];
 
