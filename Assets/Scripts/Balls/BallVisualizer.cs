@@ -8,23 +8,20 @@ namespace Lines
     public class BallVisualizer : IInitializable, IDisposable
     {
         private BallFactory _factory;
-        private TileManager _tileManager;
-        private PlayerInputs _playerInputs;
         private SkinService _skinService;
+        private TileGridService _tileGridService;
         private Dictionary<Vector2Int, BallView> _activeBalls = new Dictionary<Vector2Int, BallView>();
 
         [Inject]
-        public void Construct(TileManager tileManager, BallFactory ballFactory, PlayerInputs playerInputs, SkinService skinService)
+        public void Construct(BallFactory ballFactory, SkinService skinService, TileGridService tileGridService)
         {
-            _tileManager = tileManager;
+            _tileGridService = tileGridService;
             _factory = ballFactory;
-            _playerInputs = playerInputs;
             _skinService = skinService; 
         }
 
         public void Initialize()
         {
-            _playerInputs.OnBallSelected += SetBacklighting;
             _skinService.OnSkinChanged += UpdateActiveBallsVisual;
         }
 
@@ -38,7 +35,6 @@ namespace Lines
 
         public void Dispose()
         {
-            _playerInputs.OnBallSelected -= SetBacklighting;
             _skinService.OnSkinChanged -= UpdateActiveBallsVisual;
         }
 
@@ -46,9 +42,9 @@ namespace Lines
         {
             if (_activeBalls.ContainsKey(position)) return;
 
-            Vector3 spawnPos = _tileManager.GetTileWorldPosition(position);
             BallView newBall = _factory.GetBallFromPool();
-            newBall.SetPosition(spawnPos);
+            Transform transf = _tileGridService.GetTileTransform(position);
+            newBall.SetParent(transf);
             newBall.SetColor(color);
             _activeBalls.Add(position, newBall);
         }
@@ -59,14 +55,6 @@ namespace Lines
             {
                 _factory.RemoveBallToPool(view);
                 _activeBalls.Remove(position);
-            }
-        }
-
-        public void SetBacklighting(Vector2Int ballPosition, bool switcher)
-        {
-            if(_activeBalls.TryGetValue(ballPosition, out var value))
-            {
-                value.SetLight(switcher);
             }
         }
         

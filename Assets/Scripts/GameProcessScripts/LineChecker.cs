@@ -28,9 +28,8 @@ namespace Lines
 
         private GameConfig _gameConfig;
         private GridController _gridController;
-        private TileManager _tileManager;
         private ScoreController _scoreController;
-
+        private TileGridService _tileGridService;
         private TileData[,] _tileGrid;
         private BallColor _checkColor;
         private List<TileData> _potentialLine;
@@ -40,12 +39,12 @@ namespace Lines
         private bool _isLineCompleted;
 
         [Inject]
-        public void Construct(TileManager tileManager, GameConfig gameConfig, GridController gridController, ScoreController scoreController)
+        public void Construct(GameConfig gameConfig, GridController gridController, ScoreController scoreController, TileGridService tileGridService)
         {
             _gameConfig = gameConfig;
             _gridController = gridController;
-            _tileManager = tileManager;
             _scoreController = scoreController;
+            _tileGridService = tileGridService;
 
             _minimumBallsInLine = gameConfig.MinimumBallsInLine;
         }
@@ -54,7 +53,7 @@ namespace Lines
         {
             _isLineCompleted = false;
             _mode = mode;
-            _tileGrid = _tileManager.TileGrid;
+            _tileGrid = _tileGridService.TileGrid;
             _tilesToDelete = new List<TileData>();
 
             VerticalLines();

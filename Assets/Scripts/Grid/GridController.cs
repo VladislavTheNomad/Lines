@@ -10,20 +10,14 @@ namespace Lines
         public event Action OnPlayerMoveEnds;
         public event Action OnTilemapIsOverload;
 
-        private TileManager _tileManager;
         private BallVisualizer _ballVisualizer;
-
-        private int _height;
-        private int _width;
+        private TileGridService _tileGridService;
 
         [Inject]
-        public void Construct(TileManager tileManager, BallVisualizer ballVisualizer, GameConfig gameConfig)
+        public void Construct(BallVisualizer ballVisualizer, GameConfig gameConfig, TileGridService tileGridService)
         {
-            _tileManager = tileManager;
             _ballVisualizer = ballVisualizer;
-
-            _height = gameConfig.HeightOfMap;
-            _width = gameConfig.WidthOfMap;
+            _tileGridService = tileGridService;
         }
 
         public void AddNewBallsOnMap(int numberOfBalls)
@@ -34,7 +28,7 @@ namespace Lines
                 return;
             }
 
-            var emptyTiles = _tileManager.TileGrid.Cast<TileData>().Where(x => !x.HasBall).ToList();
+            var emptyTiles = _tileGridService.TileGrid.Cast<TileData>().Where(x => !x.HasBall).ToList();
             var possibleColors = Enum.GetValues(typeof(BallColor)).Cast<BallColor>().Where(x => x != BallColor.None).ToArray();
 
             for (int i = 0; i < numberOfBalls; i++)
@@ -50,15 +44,14 @@ namespace Lines
                 chosenTile.SetBallStatus(true);
                 chosenTile.SetColor(chosenColor);
 
-                Vector2Int chosenTilePos = chosenTile.Position;
-                _ballVisualizer.PlaceBallOnGrid(chosenTilePos, chosenColor);
+                _ballVisualizer.PlaceBallOnGrid(chosenTile.Position, chosenColor);
             }
         }
 
         public void MoveBall(Vector2Int departurePoint, Vector2Int destinationPoint)
         {
-            TileData destinationTile = _tileManager.TileGrid[destinationPoint.x, destinationPoint.y];
-            TileData departureTile = _tileManager.TileGrid[departurePoint.x, departurePoint.y];
+            TileData destinationTile = _tileGridService.TileGrid[destinationPoint.x, destinationPoint.y];
+            TileData departureTile = _tileGridService.TileGrid[departurePoint.x, departurePoint.y];
 
             AddBallData(destinationTile, departureTile.BallColor);
             RemoveBallData(departureTile);
@@ -71,11 +64,12 @@ namespace Lines
             tile.SetBallStatus(false);
             tile.SetColor(BallColor.None);
             _ballVisualizer.RemoveBallFromGrid(tile.Position);
+            _tileGridService.OffSelectedTile();
         }
 
         public void RemoveAllMap()
         {
-            foreach (var item in _tileManager.TileGrid.Cast<TileData>())
+            foreach (var item in _tileGridService.TileGrid.Cast<TileData>())
             {
                 RemoveBallData(item);
             }
@@ -90,7 +84,7 @@ namespace Lines
 
         private bool CheckOverloading(int newBalls)
         {
-            if (_ballVisualizer.GetCountOfActiveBallsDictionary() + newBalls >= _tileManager.TileGrid.Length)
+            if (_ballVisualizer.GetCountOfActiveBallsDictionary() + newBalls >= _tileGridService.TileGrid.Length)
             {
                 return true;
             }

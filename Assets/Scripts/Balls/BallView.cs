@@ -1,17 +1,19 @@
-using System;
 using UnityEngine;
+using UnityEngine.UI;
 using Zenject;
 
 namespace Lines
 {
-    [RequireComponent(typeof(SpriteRenderer))]
     public class BallView : MonoBehaviour
     {
-        [SerializeField] private GameObject lightComponent;
+        [SerializeField] private Image _image;
 
-        private SpriteRenderer _spriteRenderer;
+        [Range(0f, 50f)]
+        [SerializeField] private float _padding = 10f;
+
         private SkinService _skinService;
         private BallColor _currentColor;
+        private RectTransform _rectTransform;
 
         [Inject]
         public void Construct(SkinService skinService)
@@ -21,35 +23,39 @@ namespace Lines
 
         public void UpdateColor()
         {
-            _spriteRenderer.sprite = _skinService.CurrentBallSkin.GetSprite(_currentColor);
+            _image.sprite = _skinService.CurrentBallSkin.GetSprite(_currentColor);
         }
 
         public void Awake()
         {
-            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _rectTransform = GetComponent<RectTransform>();
         }
 
         public void OnEnable()
         {
-            lightComponent.SetActive(false);
             _skinService.OnSkinChanged += UpdateColor;
+        }
+
+        public void SetParent(Transform parentTile)
+        {
+            transform.SetParent(parentTile, false);
+
+            transform.localPosition = Vector3.zero;
+
+            _rectTransform.anchorMin = Vector2.zero;
+            _rectTransform.anchorMax = Vector2.one;
+
+            _rectTransform.offsetMin = new Vector2(_padding, _padding);
+            _rectTransform.offsetMax = new Vector2(-_padding, -_padding);
+
+            _rectTransform.localScale = Vector3.one;
+            //gameObject.SetActive(true);
         }
 
         public void SetColor(BallColor color)
         {
-            _spriteRenderer.sprite = _skinService.CurrentBallSkin.GetSprite(color);
+            _image.sprite = _skinService.CurrentBallSkin.GetSprite(color);
             _currentColor = color;
-        }
-
-        public void SetPosition(Vector3 spawnPos)
-        {
-            transform.position = spawnPos;
-        }
-
-        public void SetLight(bool switcher)
-        {
-            // TODO: [TASK] Implement pulsing animation using UniTask).
-            lightComponent.SetActive(switcher);
         }
 
         public void OnDisable()

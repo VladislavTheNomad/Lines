@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fafdb786020eb543b0d674b3bc77e0f
+    m_Address: Gem3Skin
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d361921a3417cb643a02f79d7b55a466
     m_Address: Gem2Skin
     m_ReadOnly: 0

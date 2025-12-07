@@ -20,6 +20,7 @@ MonoBehaviour:
   <SetNames>k__BackingField:
   - Gem2Skin
   - GemSkin
+  - Gem3Skin
   <InitialScoreForStraightLine>k__BackingField: 5
   <InitialScoreForDiagonalLine>k__BackingField: 8
   <ScoreForAdditionalBallInStraightLine>k__BackingField: 2

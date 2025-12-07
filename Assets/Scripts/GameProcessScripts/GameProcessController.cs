@@ -9,19 +9,19 @@ namespace Lines
         public event Action OnGameOver;
 
         private GridController _gridController;
-        private TileManager _tileManager;
         private GameConfig _gameConfig;
         private PlayerInputs _playerInputs;
         private LineChecker _lineChecker;
+        private TileGridService _tileGridService;
 
         [Inject]
-        public void Construct(GridController gridController, GameConfig gameConfig, TileManager tileManager, PlayerInputs playerInputs, LineChecker lineChecker)
+        public void Construct(GridController gridController, GameConfig gameConfig, PlayerInputs playerInputs, LineChecker lineChecker, TileGridService tileGridService)
         {
             _gridController = gridController;
-            _tileManager = tileManager;
             _gameConfig = gameConfig;
             _playerInputs = playerInputs;
             _lineChecker = lineChecker;
+            _tileGridService = tileGridService;
 
             gridController.OnPlayerMoveEnds += ComputerTurn;
             gridController.OnTilemapIsOverload += StartGameOver;
@@ -40,7 +40,7 @@ namespace Lines
 
         public void GameInitialization()
         {
-            _tileManager.ConstructGameMap();
+            _tileGridService.ConstructGameMap();
             _gridController.RemoveAllMap();
 
             _gridController.AddNewBallsOnMap(_gameConfig.InitialNumberOfBalls);

@@ -21,19 +21,19 @@ namespace Lines
             new Vector2Int(-1, 0),
             };
 
-        private TileManager _tileManager;
+        private TileGridService _tileGridService;
 
         [Inject]
-        public void Construct(TileManager tileManager)
+        public void Construct(TileGridService tileGridService)
         {
-            _tileManager = tileManager;
+            _tileGridService = tileGridService;
         }
 
         public bool TryFindPath(Vector2Int startTile, Vector2Int finishTile)
         {
             if (!_isInitialized)
             {
-                _tileGrid = _tileManager.TileGrid;
+                _tileGrid = _tileGridService.TileGrid;
                 _gridWidth = _tileGrid.GetLength(0);
                 _gridHeight = _tileGrid.GetLength(1);
                 _isInitialized = true;

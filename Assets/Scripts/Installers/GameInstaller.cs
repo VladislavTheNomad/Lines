@@ -11,8 +11,9 @@ namespace Lines
         [SerializeField] private GameConfig gameConfig;
         [SerializeField] private UIView uiView;
         [SerializeField] private PauseUIView pauseUI;
-        [SerializeField] private Tilemap tilemap;
+        //[SerializeField] private Tilemap tilemap;
         [SerializeField] private SoundService soundService;
+        [SerializeField] private TileGridService tileGridService;
 
         private string ballsPrefab = "BallPrefab";
 
@@ -20,7 +21,7 @@ namespace Lines
         {
             Container.Bind<GameConfig>().FromInstance(gameConfig).AsSingle();
             Container.BindInterfacesAndSelfTo<SoundService>().FromInstance(soundService).AsSingle();
-            Container.Bind<Tilemap>().FromInstance(tilemap).AsSingle();
+            //Container.Bind<Tilemap>().FromInstance(tilemap).AsSingle();
             Container.BindInterfacesAndSelfTo<UIView>().FromInstance(uiView).AsSingle();
             Container.BindInterfacesAndSelfTo<PauseUIView>().FromInstance(pauseUI).AsSingle();
 
@@ -29,11 +30,10 @@ namespace Lines
             Container.BindInterfacesAndSelfTo<SaveData>().AsSingle();
             Container.BindInterfacesAndSelfTo<ScoreController>().AsSingle();
 
-            Container.Bind<TileGridConstructor>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<TileGridService>().FromInstance(tileGridService).AsSingle();
             Container.BindInterfacesAndSelfTo<PlayerInputs>().AsSingle();
             Container.Bind<GridController>().AsSingle();
             Container.Bind<BallFactory>().AsSingle();
-            Container.Bind<TileManager>().AsSingle();
             Container.BindInterfacesAndSelfTo<GameProcessController>().AsSingle();
             Container.BindInterfacesAndSelfTo<BallVisualizer>().AsSingle();
             Container.Bind<LineChecker>().AsSingle();
