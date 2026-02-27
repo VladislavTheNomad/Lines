@@ -27,6 +27,8 @@ namespace Lines
         }
 
         public int GetCurrentScore() => _currentScore;
+        
+        public int GetCurrentBestScore() => _currentBestScore;
 
         public void MathFromScoreTable(TypeOfLine typeOfLine, int ballsInRow)
         {
