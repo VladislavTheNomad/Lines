@@ -1,6 +1,8 @@
 using ModestTree;
 using System;
 using System.Linq;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 using Zenject;
 
 namespace Lines
@@ -15,6 +17,7 @@ namespace Lines
         private string[] _allSkinSetNames;
         private int _currentIndex = 0;
         private string _currentSkinName;
+        private int _loadVersion = 0;
 
         public BallSkin CurrentBallSkin { get; private set; }
 
@@ -33,37 +36,59 @@ namespace Lines
             string savedSkinName = _saveData.GetCurrentSkinName();
             if (!string.IsNullOrEmpty(savedSkinName))
             {
-                if (_allSkinSetNames.Contains(savedSkinName))
-                {
-                    CurrentBallSkin = _assetProvider.LoadObject<BallSkin>(savedSkinName);
-                    _currentSkinName = savedSkinName;
-                    _currentIndex = _allSkinSetNames.IndexOf(savedSkinName);
-                }
+                if (!_allSkinSetNames.Contains(savedSkinName)) return;
                 
-            }
-            else
-            {
-                CurrentBallSkin = _assetProvider.LoadObject<BallSkin>(_allSkinSetNames[_currentIndex]);
-                _currentSkinName = _allSkinSetNames[_currentIndex];
-            }
-        }
+                _currentSkinName = savedSkinName;
+                _currentIndex = _allSkinSetNames.IndexOf(savedSkinName);
 
-        public void ChangeSkinToNext()
-        {
-            if(_currentIndex + 1 < _allSkinSetNames.Length)
-            {
-                _currentIndex++;
             }
             else
             {
                 _currentIndex = 0;
+                _currentSkinName = _allSkinSetNames[_currentIndex];
             }
             
-            CurrentBallSkin = _assetProvider.LoadObject<BallSkin>(_allSkinSetNames[_currentIndex]);
+            _ = LoadCurrentSkinAsync();
+        }
+
+        public void ChangeSkinToNext()
+        {
+            if (_allSkinSetNames == null || _allSkinSetNames.Length == 0)
+                return;
+
+            _currentIndex = (_currentIndex + 1) % _allSkinSetNames.Length;
             _currentSkinName = _allSkinSetNames[_currentIndex];
-            OnSkinChanged?.Invoke();
+
+            _ = LoadCurrentSkinAsync();
+        }
+
+        private UniTask LoadCurrentSkinAsync()
+        {
+            return LoadCurrentSkinAsyncImpl();
+
+            async UniTask LoadCurrentSkinAsyncImpl()
+            {
+                var myVersion = ++_loadVersion;
+                var skinName = _currentSkinName;
+
+                var skin = await _assetProvider.LoadObject<BallSkin>(skinName);
+
+                if (myVersion != _loadVersion)
+                    return;
+
+                if (skin == null)
+                {
+                    Debug.LogError($"SkinService: failed to load skin '{skinName}'");
+                    return;
+                }
+
+                CurrentBallSkin = skin;
+                OnSkinChanged?.Invoke();
+            }
         }
 
         public string GetSkinSetName() => _currentSkinName;
+        
+        
     }
 }

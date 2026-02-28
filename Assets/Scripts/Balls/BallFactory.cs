@@ -4,17 +4,16 @@ namespace Lines
 {
     public class BallFactory
     {
-        private readonly MonoMemoryPool<BallView> _ballPool;
+        private readonly BallPool _ballPool;
 
-        public BallFactory(MonoMemoryPool<BallView> pool)
+        public BallFactory(BallPool pool)
         {
             _ballPool = pool;
         }
 
         public BallView GetBallFromPool()
         {
-            BallView newBall = _ballPool.Spawn();
-            return newBall;
+            return _ballPool.Spawn();
         }
 
         public void RemoveBallToPool(BallView view)

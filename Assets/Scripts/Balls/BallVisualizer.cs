@@ -43,8 +43,10 @@ namespace Lines
             if (_activeBalls.ContainsKey(position)) return;
 
             BallView newBall = _factory.GetBallFromPool();
-            Transform transf = _tileGridService.GetTileTransform(position);
-            newBall.SetParent(transf);
+            var parent = _tileGridService.GetTileTransform(position);
+            
+            newBall.AttachToTile(parent);
+            /*newBall.SetParentPosition(parent);*/
             newBall.SetColor(color);
             _activeBalls.Add(position, newBall);
         }

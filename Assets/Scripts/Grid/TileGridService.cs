@@ -75,9 +75,10 @@ namespace Lines
         {
             if (_tiles.TryGetValue(position, out TileUI foundedTile))
             {
-                return foundedTile.transform;
+                return foundedTile.GetTransform();
             }
-            else return null;
+            
+            return null;
         }
 
         public void SetGridActive(bool swither) => _canvasGroup.blocksRaycasts = swither;

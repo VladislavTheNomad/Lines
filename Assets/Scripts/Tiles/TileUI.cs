@@ -34,6 +34,8 @@ namespace Lines
         {
             _tileData = tileData;
         }
+        
+        public Transform GetTransform() => this.transform;
 
         public void SetupListener(PlayerInputs playerInputs)
         {

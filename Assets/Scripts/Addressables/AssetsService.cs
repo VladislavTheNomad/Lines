@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -12,50 +14,41 @@ namespace Lines
 
         public void Dispose()
         {
-            foreach (var item in _handles)
-            {
-                item.Release();
-            }
+            foreach (var h in _handles)
+                Addressables.Release(h);
+
             _handles.Clear();
         }
 
-        public T LoadComponent<T>(string address) where T : Component
+        public async UniTask<T> LoadComponent<T>(string address) where T : Component
         {
-            AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(address);
+            var prefab = await LoadObject<GameObject>(address);
+            return prefab != null ? prefab.GetComponent<T>() : null;
+        }
 
-            handle.WaitForCompletion();
+        public async UniTask<T> LoadObject<T>(string address) where T : UnityEngine.Object
+        {
+            var handle = Addressables.LoadAssetAsync<T>(address);
 
-            if (handle.Status == AsyncOperationStatus.Succeeded)
+            T asset;
+            try
             {
-                _handles.Add(handle);
-                GameObject objectInAddressables = handle.Result;
-                T component = objectInAddressables.GetComponent<T>();
-                return component;
+                asset = await handle.Task;
             }
-            else
+            catch
             {
                 Addressables.Release(handle);
                 return null;
             }
 
-        }
-
-        public T LoadObject<T>(string address) where T : UnityEngine.Object
-        {
-            var handle = Addressables.LoadAssetAsync<T>(address);
-            handle.WaitForCompletion();
-
-            if(handle.Status == AsyncOperationStatus.Succeeded)
+            if (handle.Status != AsyncOperationStatus.Succeeded || asset == null)
             {
-                _handles.Add(handle);
-                T newObject = handle.Result;
-                return newObject;
-            }
-            else
-            {
-                handle.Release();
+                Addressables.Release(handle);
                 return null;
             }
+
+            _handles.Add(handle);
+            return asset;
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using Zenject;
 
 namespace Lines
@@ -13,15 +14,23 @@ namespace Lines
         private PlayerInputs _playerInputs;
         private LineChecker _lineChecker;
         private TileGridService _tileGridService;
+        private BallPool _ballPool;
 
         [Inject]
-        public void Construct(GridController gridController, GameConfig gameConfig, PlayerInputs playerInputs, LineChecker lineChecker, TileGridService tileGridService)
+        public void Construct(
+            GridController gridController,
+            GameConfig gameConfig,
+            PlayerInputs playerInputs,
+            LineChecker lineChecker,
+            TileGridService tileGridService,
+            BallPool ballPool)
         {
             _gridController = gridController;
             _gameConfig = gameConfig;
             _playerInputs = playerInputs;
             _lineChecker = lineChecker;
             _tileGridService = tileGridService;
+            _ballPool = ballPool;
 
             gridController.OnPlayerMoveEnds += ComputerTurn;
             gridController.OnTilemapIsOverload += StartGameOver;
@@ -29,6 +38,12 @@ namespace Lines
 
         public void Initialize()
         {
+            _ = InitializeAsync();
+        }
+
+        private async UniTask InitializeAsync()
+        {
+            await _ballPool.WaitConfiguredAsync();
             GameInitialization();
         }
 
@@ -38,7 +53,7 @@ namespace Lines
             _gridController.OnTilemapIsOverload -= StartGameOver;
         }
 
-        public void GameInitialization()
+        private void GameInitialization()
         {
             _tileGridService.ConstructGameMap();
             _gridController.RemoveAllMap();
