@@ -14,6 +14,7 @@ namespace Lines
         private IAssetProvider _assetProvider;
         private GameConfig _gameConfig;
         private SaveData _saveData;
+        
         private string[] _allSkinSetNames;
         private int _currentIndex = 0;
         private string _currentSkinName;

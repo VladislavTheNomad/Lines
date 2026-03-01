@@ -27,10 +27,6 @@ namespace Lines
             BallColor = BallColor.None;
         }
 
-        public void SetWorldPosition(Vector3 pos) => WorldPosition = pos;
-
-        public void SetPosition(Vector2Int pos) => Position = pos;
-
         public void SetBallStatus(bool status) => HasBall = status;
 
         public void SetColor(BallColor color) => BallColor = color;

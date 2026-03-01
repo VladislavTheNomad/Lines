@@ -9,8 +9,8 @@ namespace Lines
         private const int BallsPoolSize = 81;
         private const string BallsPrefabAddress = "BallPrefab";
         
-        private IAssetProvider _assetProvider;
-        private BallPool _ballPool;
+        private readonly IAssetProvider _assetProvider;
+        private readonly BallPool _ballPool;
         
         public BootsTrapper(IAssetProvider assets, BallPool ballPool)
         {
@@ -26,7 +26,7 @@ namespace Lines
         private async UniTask InitializeAsync()
         {
             var prefab = await _assetProvider.LoadObject<GameObject>(BallsPrefabAddress);
-            if (prefab == null)
+            if (prefab is null)
             {
                 Debug.LogError("GameBootstrapper: failed to load BallPrefab");
                 return;

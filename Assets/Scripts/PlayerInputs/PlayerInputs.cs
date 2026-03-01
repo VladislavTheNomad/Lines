@@ -64,23 +64,26 @@ namespace Lines
 
         public void ActionsOnClick(TileData clickedTile)
         {
-            if (clickedTile.HasBall)
+            switch (clickedTile.HasBall)
             {
-                if (_currentSelectedTile != null)
+                case true:
                 {
-                    OnBallSelected?.Invoke(_currentSelectedTile.Position, false);
+                    if (_currentSelectedTile != null)
+                    {
+                        OnBallSelected?.Invoke(_currentSelectedTile.Position, false);
+                    }
+                    _currentSelectedTile = clickedTile;
+                    OnBallSelected?.Invoke(_currentSelectedTile.Position, true);
+                    break;
                 }
-                _currentSelectedTile = clickedTile;
-                OnBallSelected?.Invoke(_currentSelectedTile.Position, true);
-            }
-            else if (!clickedTile.HasBall && _currentSelectedTile != null)
-            {
-                if (_pathfinder.TryFindPath(_currentSelectedTile.Position, clickedTile.Position))
+                case false when _currentSelectedTile != null:
                 {
+                    if (!_pathfinder.TryFindPath(_currentSelectedTile.Position, clickedTile.Position)) return;
+                
                     _gridController.MoveBall(_currentSelectedTile.Position, clickedTile.Position);
                     OnBallMoved?.Invoke();
                     _currentSelectedTile = null;
-                    
+                    break;
                 }
             }
         }

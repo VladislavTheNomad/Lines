@@ -15,8 +15,8 @@ using Zenject;
 
             private GameObject _prefab;
             private Transform _root;
-            
             private UniTaskCompletionSource _configuredUTCS = new UniTaskCompletionSource();
+            
             private bool IsConfigured => _prefab != null;
             
             public UniTask WaitConfiguredAsync() => _configuredUTCS.Task; 
@@ -29,8 +29,8 @@ using Zenject;
 
             public void Configure(GameObject prefab, int warmCount)
             {
-                if (prefab == null) return;
-                if (_prefab != null) return;
+                if (prefab is null) return;
+                if (_prefab is not null) return;
 
                 _prefab = prefab;
                 
@@ -58,11 +58,11 @@ using Zenject;
 
             public void Despawn(BallView v)
             {
-                if (v == null) return;
+                if (v is null) return;
 
                 v.gameObject.SetActive(false);
 
-                if (_root != null)
+                if (_root is not null)
                     v.transform.SetParent(_root, false);
 
                 _pool.Push(v);

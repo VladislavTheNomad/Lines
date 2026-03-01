@@ -11,7 +11,7 @@ namespace Lines
         [SerializeField] private PauseUIView pauseUI;
         [SerializeField] private SoundService soundService;
         [SerializeField] private TileGridService tileGridService;
-        [SerializeField] private RectTransform _ballPoolContainer;
+        [SerializeField] private RectTransform ballPoolContainer;
 
         public override void InstallBindings()
         {
@@ -30,7 +30,7 @@ namespace Lines
 
             Container.Bind<RectTransform>()
                 .WithId("PoolContainer")
-                .FromInstance(_ballPoolContainer)
+                .FromInstance(ballPoolContainer)
                 .AsSingle();
             
             // Gameplay

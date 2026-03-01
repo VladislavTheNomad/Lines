@@ -45,7 +45,7 @@ namespace Lines
 
         public int GetBestScore() => PlayerPrefs.GetInt("BestScore", 0);
 
-        public void SaveScore()
+        private void SaveScore()
         {
             int finalScore = _scoreController.GetCurrentScore();
 

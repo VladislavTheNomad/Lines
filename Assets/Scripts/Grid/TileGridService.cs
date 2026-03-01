@@ -53,8 +53,8 @@ namespace Lines
             {
                 for (int y = 0; y < widthAndHeight; y++)
                 {
-                    GameObject gameObject = _container.InstantiatePrefab(_tilePrefab, _gridContainer);
-                    TileUI component = gameObject.GetComponent<TileUI>();
+                    GameObject obj = _container.InstantiatePrefab(_tilePrefab, _gridContainer);
+                    TileUI component = obj.GetComponent<TileUI>();
 
                     var data = TileGrid[x, y];
 
@@ -85,15 +85,8 @@ namespace Lines
 
         public void ChangeSelectedTile(Vector2Int position)
         {
-            if (_selectedTilePosition == null)
-            {
-                _selectedTilePosition = position;
-            }
-            else
-            {
-                _tiles[_selectedTilePosition].ActivateTileSelection(false);
-                _selectedTilePosition = position;
-            }
+            _tiles[_selectedTilePosition].ActivateTileSelection(false);
+            _selectedTilePosition = position;
         }
 
         internal void OffSelectedTile()

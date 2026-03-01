@@ -168,9 +168,6 @@ namespace Lines
                         x--;
                         y++;
                         break;
-
-                    default:
-                        break;
                 }
             }
         }

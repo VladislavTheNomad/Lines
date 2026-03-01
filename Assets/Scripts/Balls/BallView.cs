@@ -12,7 +12,7 @@ namespace Lines
         [SerializeField] private float _padding = 0f;
 
         private SkinService _skinService;
-        private BallColor _currentColor = BallColor.None; // Убедись, что по умолчанию None
+        private BallColor _currentColor = BallColor.None;
         private RectTransform _rectTransform;
 
         [Inject]
@@ -23,14 +23,13 @@ namespace Lines
 
         public void UpdateColor()
         {
-            // ПРОВЕРКА 2: Если сервис скинов еще не готов
             var skin = _skinService.CurrentBallSkin;
-            if (skin == null) return;
+            if (skin is null) return;
 
             var s = skin.GetSprite(_currentColor);
             _image.sprite = s;
 
-            if (s == null)
+            if (s is null)
             {
                 return;
             }
@@ -63,24 +62,15 @@ namespace Lines
 
         public void SetColor(BallColor color)
         {
-            // Если цвет не изменился, ничего не делаем (оптимизация)
             if (_currentColor == color) return;
 
             _currentColor = color;
             UpdateColor();
         }
 
-        public void SetParentPosition(Transform parentTile)
-        {
-            transform.position = parentTile.position;
-            gameObject.SetActive(true); 
-            Debug.Log($"Ball Activated: {name} at parent {parentTile.name}");
-        }
-
         public void AttachToTile(Transform tileTransform)
         {
-            if (_rectTransform == null)
-                _rectTransform = GetComponent<RectTransform>();
+            _rectTransform ??= GetComponent<RectTransform>();
 
             var tileRect = tileTransform as RectTransform;
             if (tileRect == null)
@@ -89,14 +79,9 @@ namespace Lines
                 return;
             }
 
-            // делаем шар ребенком тайла (UI)
             _rectTransform.SetParent(tileRect, false);
-
-            // растягиваем внутри тайла
             _rectTransform.anchorMin = Vector2.zero;
             _rectTransform.anchorMax = Vector2.one;
-
-            // отступ внутрь, чтобы не перекрывал рамку
             _rectTransform.offsetMin = new Vector2(_padding, _padding);
             _rectTransform.offsetMax = new Vector2(-_padding, -_padding);
 

@@ -46,7 +46,6 @@ namespace Lines
             var parent = _tileGridService.GetTileTransform(position);
             
             newBall.AttachToTile(parent);
-            /*newBall.SetParentPosition(parent);*/
             newBall.SetColor(color);
             _activeBalls.Add(position, newBall);
         }
